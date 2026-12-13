@@ -7,10 +7,13 @@ jobs:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
-      - run: cmake --build build --config Release --parallel
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v7
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Upload VST3
+        uses: actions/upload-artifact@v6
         with:
           name: CuatroPulsos-${{ runner.os }}
           path: build/CuatroPulsos_artefacts/Release/VST3
