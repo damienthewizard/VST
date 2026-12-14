@@ -12,7 +12,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake -S Source -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release --parallel 3
       - uses: actions/upload-artifact@v7
         with:
