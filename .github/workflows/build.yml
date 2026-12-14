@@ -1,19 +1,18 @@
-name: build
+name: Compilar VST3
 on: [push, workflow_dispatch]
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-2022, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - name: Configure CMake
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
-      - name: Build
-        run: cmake --build build --config Release --parallel
-      - name: Upload VST3
-        uses: actions/upload-artifact@v6
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel 3
+      - uses: actions/upload-artifact@v7
         with:
-          name: CuatroPulsos-${{ runner.os }}
-          path: build/CuatroPulsos_artefacts/Release/VST3
+          name: Troceador-${{ matrix.os }}
+          path: build/Troceador_artefacts/Release/VST3
+          if-no-files-found: error
